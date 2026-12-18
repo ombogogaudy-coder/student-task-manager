@@ -3,24 +3,147 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fb">
     <title>My Student Planner</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183c39'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='sans-serif' font-size='48' font-weight='700' fill='%23e1b475'%3Es%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Main navigation">
+            <a class="brand" href="#home" aria-label="Studyspace home">
+                <span class="brand-mark" aria-hidden="true">s</span>
+                <span>studyspace<span class="brand-period">.</span></span>
+            </a>
+            <p class="nav-label">WORKSPACE</p>
+            <nav class="main-nav">
+                <a class="nav-link active" href="#home"><span class="nav-icon" aria-hidden="true">⌂</span>Overview</a>
+                <a class="nav-link" href="#assignments"><span class="nav-icon" aria-hidden="true">▤</span>Assignments</a>
+                <a class="nav-link" href="#timetable"><span class="nav-icon" aria-hidden="true">◷</span>Study timetable</a>
+            </nav>
+            <div class="sidebar-note">
+                <span class="note-spark" aria-hidden="true">✦</span>
+                <p class="note-title">A little progress<br>goes a long way.</p>
+                <p class="note-copy">Stay focused, take breaks, and keep showing up.</p>
+            </div>
+            <div class="sidebar-footer"><span class="online-dot"></span> Your planner, just for you</div>
+        </aside>
 
-    <h1>Welcome to My Student Planner!</h1>
-    <p>Organize your assignments and manage your study time.</p>
+        <main class="main-content" id="home">
+            <header class="topbar">
+                <div class="mobile-brand"><span class="brand-mark" aria-hidden="true">s</span> studyspace<span class="brand-period">.</span></div>
+                <div class="breadcrumb">Workspace <span>/</span> Overview</div>
+                <div class="today-chip"><span class="today-dot"></span><span id="todayLabel">Today</span></div>
+            </header>
 
+            <section class="welcome-section" aria-labelledby="pageTitle">
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL DASHBOARD</p>
+                    <h1 id="pageTitle">My Student Planner<span class="heading-period">.</span></h1>
+                    <p class="welcome-copy">A clearer mind starts with a plan. Let’s make today count.</p>
+                </div>
+                <a class="primary-button welcome-button" href="#assignments"><span aria-hidden="true">＋</span> Add an assignment</a>
+            </section>
+
+            <section class="stats-grid" aria-label="Assignment overview">
+                <article class="stat-card stat-total">
+                    <div class="stat-top"><span class="stat-icon total-icon" aria-hidden="true">▤</span><span class="stat-caption">ALL TIME</span></div>
+                    <p class="stat-value" id="totalCount">0</p>
+                    <p class="stat-label">Total assignments</p>
+                    <span class="stat-decoration" aria-hidden="true">01</span>
+                </article>
+                <article class="stat-card stat-complete">
+                    <div class="stat-top"><span class="stat-icon complete-icon" aria-hidden="true">✓</span><span class="stat-caption">LOOK AT YOU GO</span></div>
+                    <p class="stat-value" id="completedCount">0</p>
+                    <p class="stat-label">Completed</p>
+                    <span class="stat-decoration" aria-hidden="true">02</span>
+                </article>
+                <article class="stat-card stat-pending">
+                    <div class="stat-top"><span class="stat-icon pending-icon" aria-hidden="true">◷</span><span class="stat-caption">ON YOUR LIST</span></div>
+                    <p class="stat-value" id="pendingCount">0</p>
+                    <p class="stat-label">Still to do</p>
+                    <span class="stat-decoration" aria-hidden="true">03</span>
+                </article>
+            </section>
+
+            <div class="content-grid">
+                <section class="panel assignments-panel" id="assignments" aria-labelledby="assignmentsTitle">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">KEEP YOUR MOMENTUM</p>
+                            <h2 id="assignmentsTitle">Assignments</h2>
+                        </div>
+                        <span class="item-count" id="assignmentBadge">0 items</span>
+                    </div>
+
+                    <form id="assignmentForm" class="entry-form">
+                        <div class="form-title-row">
+                            <h3 id="assignmentFormTitle">Add a new assignment</h3>
+                            <span class="form-step">01 <span>/ 02</span></span>
+                        </div>
+                        <div class="form-grid">
+                            <label class="field field-wide">Assignment title
+                                <input id="assignmentTitle" name="title" type="text" placeholder="e.g. Research essay" maxlength="100" required>
+                            </label>
+                            <label class="field">Subject
+                                <input id="assignmentSubject" name="subject" type="text" placeholder="e.g. Biology" maxlength="60" required>
+                            </label>
+                            <label class="field">Due date
+                                <input id="assignmentDueDate" name="dueDate" type="date" required>
+                            </label>
+                        </div>
+                        <div class="form-actions">
+                            <button class="primary-button" id="assignmentSubmit" type="submit">Add assignment <span aria-hidden="true">→</span></button>
+                            <button class="text-button hidden" id="cancelEdit" type="button">Cancel edit</button>
+                        </div>
+                    </form>
+
+                    <div class="list-heading">
+                        <h3>Your work</h3>
+                        <span class="list-hint">Tap the circle to mark complete</span>
+                    </div>
+                    <div id="assignmentList" class="assignment-list" aria-live="polite"></div>
+                </section>
+
+                <section class="panel timetable-panel" id="timetable" aria-labelledby="timetableTitle">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">MAKE TIME FOR WHAT MATTERS</p>
+                            <h2 id="timetableTitle">Study timetable</h2>
+                        </div>
+                        <span class="calendar-icon" aria-hidden="true">▦</span>
+                    </div>
+                    <p class="panel-description">Small, focused sessions add up. Make one for your next study sprint.</p>
+
+                    <form id="sessionForm" class="session-form">
+                        <label class="field">Subject
+                            <input id="sessionSubject" name="subject" type="text" placeholder="e.g. History" maxlength="60" required>
+                        </label>
+                        <label class="field">Study date
+                            <input id="sessionDate" name="date" type="date" required>
+                        </label>
+                        <div class="time-fields">
+                            <label class="field">Starts
+                                <input id="sessionStart" name="startTime" type="time" required>
+                            </label>
+                            <span class="time-dash" aria-hidden="true">—</span>
+                            <label class="field">Ends
+                                <input id="sessionEnd" name="endTime" type="time" required>
+                            </label>
+                        </div>
+                        <button class="secondary-button" type="submit"><span aria-hidden="true">＋</span> Add study session</button>
+                    </form>
+
+                    <div class="list-heading timetable-list-heading">
+                        <h3>Upcoming sessions</h3>
+                        <span class="item-count" id="sessionBadge">0 planned</span>
+                    </div>
+                    <div id="sessionList" class="session-list" aria-live="polite"></div>
+                </section>
+            </div>
+            <footer class="page-footer"><span>Made for your next big thing.</span><span id="saveStatus" role="status">Saved on this device</span></footer>
+        </main>
+    </div>
+    <script src="script.js"></script>
 </body>
 </html>
-<h2>My Assignments</h2>
-
-<input type="text" id="assignmentInput"
-placeholder="Enter an assignment">
-
-<button onclick="addAssignment()">Add Assignment</button>
-
-<ul id="assignmentList"></ul>
-
-<p id="progress">0 of 0 completed</p>
-
-<script src="script.js"></script>
